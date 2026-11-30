@@ -208,8 +208,8 @@ it('StripeProviderError is what a Stripe failure looks like to the job', () => {
 describe('the Ledger line (PRD-3 item 12)', () => {
   it('always gives the count; with any unsettled it says which are retried and which need the owner', () => {
     expect(unsettledRefundsWords(0, 0, 0)).toBe('Refunds not yet confirmed by Stripe: 0.');
-    expect(unsettledRefundsWords(2, 2, 0)).toBe('Refunds not yet confirmed by Stripe: 2. They are already counted in Refunded above. 2 will be sent to Stripe again by the nightly job.');
-    expect(unsettledRefundsWords(3, 1, 2)).toBe('Refunds not yet confirmed by Stripe: 3. They are already counted in Refunded above. 1 will be sent to Stripe again by the nightly job. 2 need the owner: too old to be retried safely (a retry could refund twice), so they are not retried automatically.');
+    expect(unsettledRefundsWords(2, 2, 0)).toBe('Refunds not yet confirmed by Stripe: 2. They are already counted in Refunded above. 2 can still be retried: the nightly job sends a refund to Stripe again only while it is under 23 hours old.');
+    expect(unsettledRefundsWords(3, 1, 2)).toBe('Refunds not yet confirmed by Stripe: 3. They are already counted in Refunded above. 1 can still be retried: the nightly job sends a refund to Stripe again only while it is under 23 hours old. 2 need the owner: too old to be retried safely (a retry could refund twice), so they are not retried automatically.');
     expect(unsettledRefundsWords(1, 0, 1)).toContain('1 needs the owner: too old to be retried safely (a retry could refund twice), so it is not retried automatically.');
   });
   it('the page\'s numbers come from pendingRefunds for that event only', async () => {

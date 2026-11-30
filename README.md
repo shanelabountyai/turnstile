@@ -22,8 +22,9 @@ invented data. Payments are Stripe **test mode**: no real card works and no mone
 
 **Step 7 uses the demo up.** The event clock cannot be moved back past the last command, and sales close an hour after
 doors, so once someone has done step 7 in an org, the Buy screen there says *Sales closed* for everyone after them.
-If `acme` already says so, do the walk as `owner@globex.demo.test` in **Globex Labs**; if both do, the demo needs the
-owner's reset (`docs/DEPLOY.md`, "Resetting the demo"). The database is shared and is not reset between visitors, so
+If `acme` already says so, do the walk as `owner@globex.demo.test` in **Globex Labs**; if both do, come back after the
+nightly reset at 06:00 UTC (`docs/DEPLOY.md`, "Resetting the demo"). The database is shared and is not reset between visitors
+during the day, so
 counts and ledger totals include what earlier visitors bought.
 
 **The dollar figures assume the event clock is more than 30 days before the show.** The Event page shows the event

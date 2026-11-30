@@ -35,7 +35,7 @@ describe('usedUp: the line shows in demo mode once sales have closed on the even
     expect(otherDemoOrg('acme')).toBe('globex');
     expect(otherDemoOrg('globex')).toBe('acme');
     expect(otherDemoOrg('some-other-org')).toBe('globex');
-    expect(usedUpWords('globex')).toBe('This organisation’s demo is used up: sales have closed on its event clock, and the clock cannot go back. Use the other demo organisation, globex, or ask for a reset.');
+    expect(usedUpWords('globex')).toBe('This organisation’s demo is used up for today: sales have closed on its event clock. Use the other demo organisation, globex. Both reset every night at 06:00 UTC.');
   });
 });
 
