@@ -22,8 +22,9 @@ invented data. Payments are Stripe **test mode**: no real card works and no mone
 
 **Step 7 uses the demo up.** The event clock cannot be moved back past the last command, and sales close an hour after
 doors, so once someone has done step 7 in an org, the Buy screen there says *Sales closed* for everyone after them.
-If `acme` already says so, do the walk as `owner@globex.demo.test` in **Globex Labs**; if both do, the demo needs the
-owner's reset (`docs/DEPLOY.md`, "Resetting the demo"). The database is shared and is not reset between visitors, so
+If `acme` already says so, do the walk as `owner@globex.demo.test` in **Globex Labs**; if both do, come back after the
+nightly reset at 06:00 UTC (`docs/DEPLOY.md`, "Resetting the demo"). The database is shared and is not reset between visitors
+during the day, so
 counts and ledger totals include what earlier visitors bought.
 
 **The dollar figures assume the event clock is more than 30 days before the show.** The Event page shows the event
@@ -66,7 +67,9 @@ by the refund windows on the Event page.
 
 **What was checked, and where.** Steps 1 to 7 run as one browser session in `e2e/hosted-demo.spec.ts`, against a
 production build on a database holding only what a deploy puts there (2026-11-20, 36 e2e tests passed with and without
-the password gate). In that test Stripe is the repository's recorded double and the webhook is signed with the fixture
+the password gate). The walk as written here, for two visitors sharing one database, is checked by
+`e2e/readme-walk.spec.ts`: one test has two complete walks in two orgs, the other has two visitors in one org with the first
+stopping after step 6, because step 7 uses an org up (D-67). In those tests Stripe is the repository's recorded double and the webhook is signed with the fixture
 secret: **step 3's card form and a real Stripe test payment have not been run by anyone yet** (it is the owner's first
 smoke check, `docs/EVAL.md` O-8). Until it is recorded there, the honest wording is: Stripe boundary tested against
 recorded payloads and a fixture signing secret. The live site's pages have not been clicked through by the owner yet

@@ -5,7 +5,7 @@ import { db } from '@/core/db';
 import { EVENT, freshEvent, setClock, signIn } from './turnstile';
 
 // PRD-3 item 9 (review UX-3, UX-4, UX-15), on the server under test, which runs in demo mode (playwright.config.ts):
-// the clock move that closes sales asks first and says it is one-way; a spent org says "use globex or ask for a reset"
+// the clock move that closes sales asks first and says it is one-way; a spent org says "use globex" and that both reset nightly
 // on the Events card and above the customer picker on Buy; and "Back to the wall clock" is replaced by a sentence when
 // it can only fail or would break the walk. Sales close at 2027-03-20 20:00:00 in the fixture event.
 const CLOSE = '2027-03-20T20:00:00'; // typed into the datetime field without its :00 seconds, as a browser shows it

@@ -158,7 +158,7 @@ The demo database is shared and is not reset between visitors during the day. Tw
 - **The event clock only moves forward once commands exist (D-35).** The demo's last step moves it to show night so the
   door opens. Sales close one hour after doors, so about an hour later nobody can buy in that org again. The README
   points the next visitor at the second demo org (`globex`, its own copy of the event and its own clock); when both are
-  spent, the demo needs a reset. This is the open decision D-49.
+  spent, the demo is spent until the nightly reset (D-49, D-60).
 - Seats and tickets sell. 800 floor tickets and 216 balcony seats per org are plenty for a demo, but they do not come back.
 
 **You: to reset (about two minutes).** In Neon's SQL editor, run exactly:
@@ -167,9 +167,8 @@ The demo database is shared and is not reset between visitors during the day. Tw
 TRUNCATE "Event", "Pool", "Tier", "Section", "Seat", "Hold", "Payment", "Order", "Ticket", "WaitlistEntry", "Refund", "CommandLog", "Customer";
 ```
 
-then start a new Production build (step 7). The seed finds no event and loads both again. **Before 2026-12-01 10:00
-(Chicago)** it puts the clock back at the moment sales open. **From then on it leaves the clock on the wall clock** (offset 0), so the demo
-then runs on the real 2027 dates below; until the D-60 seed change lands, set the clock by hand on the Event page after a reset.
+then start a new Production build (step 7). The seed finds no event and loads both again. It puts each freshly
+loaded event's clock at the moment sales open, whatever the date (`clockToSalesOpen` in `scripts/seed-hosted.ts`, D-73).
 The demo accounts and the audit log are not touched. This deletes every synthetic order and ledger line; that is the
 point of it, and it is why no button or script in the app does it.
 
@@ -178,8 +177,8 @@ point of it, and it is why no button or script in the app does it.
 2027-01-16 00:00, ADV at 2027-03-20 17:00, and sales close at 2027-03-20 20:00 (`fixtures/event.json`). The real date
 each one arrives is that time minus the offset, which differs per org and depends on when the event was first loaded
 (read it from the `Event` row). The README walk's refund figures assume the event clock is more than 30 days before
-the show (2027-02-18 20:00 on the event clock). D-60's nightly reset is decided but not built; until it lands, these
-dates stand. `e2e/hosted-demo.spec.ts` does not depend on them: it puts its freshly seeded events at sales open itself.
+the show (2027-02-18 20:00 on the event clock). The nightly reset reloads both events at sales open, so these
+dates matter only within one day. `e2e/hosted-demo.spec.ts` does not depend on them: it puts its freshly seeded events at sales open itself.
 
 ## Rolling back
 

@@ -22,7 +22,7 @@ test('ledger: page totals = CSV column sums after a sale and a partial refund', 
 
   await page.goto(`/o/acme/events/${EVENT}/ledger`);
   // PRD-3 item 12: castAs casts the refund without telling Stripe, so its row has no Stripe refund id: one unsettled refund, just made.
-  await expect(page.getByTestId('unsettled-refunds')).toHaveText('Refunds not yet confirmed by Stripe: 1. They are already counted in Refunded above. 1 will be sent to Stripe again by the nightly job.');
+  await expect(page.getByTestId('unsettled-refunds')).toHaveText('Refunds not yet confirmed by Stripe: 1. They are already counted in Refunded above. 1 can still be retried: the nightly job sends a refund to Stripe again only while it is under 23 hours old.');
   const csv = await (await page.request.get(`/o/acme/events/${EVENT}/ledger/csv`)).text();
   const [head, ...lines] = csv.trim().split('\r\n').map((l) => l.split(','));
   const sum = (k: string) => lines.reduce((n, l) => n + Number(l[head!.indexOf(k)]), 0);

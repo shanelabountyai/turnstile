@@ -74,9 +74,11 @@ test('a member who posts Set clock anyway is refused inline: the org bar stays a
     const posted = page.waitForResponse((r) => r.request().method() === 'POST');
     await page.getByRole('button', { name: press }).click();
     await posted;
-    // the refusal shown in the form that was pressed (after the second press both forms can show it: one locator for two
-    // alerts was the strict-mode failure in D-84 (4))
-    await expect(page.locator('form').filter({ has: page.getByRole('button', { name: press }) }).getByRole('alert').filter({ hasText: CLOCK_MOVERS })).toBeVisible();
+    // The refusal of THIS press, in the form that was pressed: each ActionForm shows its own alert, and the first
+    // form's alert is still on the page when the second button is pressed. A page-wide locator matched the first
+    // alert at once (so the second press was not really checked) or, when the second had rendered, both (strict-mode
+    // failure, seen once in a full local run on 2026-11-26).
+    await expect(page.locator('form').filter({ has: page.getByRole('button', { name: press }) }).getByRole('alert')).toHaveText(CLOCK_MOVERS);
     await expect(page.getByText('Something went wrong')).toHaveCount(0);
     await expect(page.getByText(/^Error id:/)).toHaveCount(0);
     await expect(orgBar(page)).toContainText('Acme Studio');
