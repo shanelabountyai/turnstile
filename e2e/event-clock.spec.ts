@@ -69,7 +69,11 @@ test('a member who posts Set clock anyway is refused inline: the org bar stays a
   });
   for (const press of ['Set clock', 'Back to the wall clock']) {
     if (press === 'Set clock') await page.getByLabel('Set the event clock to').fill('2027-03-20T19:00:05');
+    // wait for this press's own post: after the first press the refusal is already on screen, so the alert check below
+    // could pass before the second post was sent (CI run 45891217264: posts had length 1)
+    const posted = page.waitForResponse((r) => r.request().method() === 'POST');
     await page.getByRole('button', { name: press }).click();
+    await posted;
     // The refusal of THIS press, in the form that was pressed: each ActionForm shows its own alert, and the first
     // form's alert is still on the page when the second button is pressed. A page-wide locator matched the first
     // alert at once (so the second press was not really checked) or, when the second had rendered, both (strict-mode
