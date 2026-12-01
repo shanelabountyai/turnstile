@@ -2,7 +2,9 @@
 
 Learning project: event venue ticketing for an invented 1,016-seat hall. General-admission tiers over a shared pool whose allotments add up to more than the pool, reserved balcony seats with an orphan rule, timed cart holds, Stripe test-mode checkout, the hold-versus-webhook race as a named outcome, a FIFO waitlist whose head is never skipped, refund windows as data with integer rounding, cancellation, and door check-in. **Synthetic data only. Stripe test mode only; keys live on the owner's machine and in Vercel, never in this repo, a cloud session or CI. No claim about any venue's policy, any ticketing law or any fire code.** Keep the scope-honesty banner verbatim in README.md.
 
-Read first: `prd-turnstile.md` (what), `docs/decisions.md` (authoritative; outranks the PRD), `docs/domain-brief.md` (vocabulary, rule codes H/P/W/R/X/C, golden cases GT/GQ, measurements, fixture hashes), `docs/portfolio-overlap.md` (what to port, what not to build). Current work: `docs/phase-1-tasks.md`. Session state: `NEXT.md`.
+Read first: `prd-turnstile.md` (what), `docs/decisions.md` (authoritative; outranks the PRD), `docs/domain-brief.md` (vocabulary, rule codes H/P/W/R/X/C, golden cases GT/GQ, measurements, fixture hashes), `docs/portfolio-overlap.md` (what to port, what not to build). Current work: the PRDs in `docs/prds/` (index in `docs/prds/README.md`); open items under *Open items* in `docs/decisions.md`. Session state: `NEXT.md`.
+
+**Live:** https://turnstile.labintelligence.co (demo at `/demo`). Merging to `main` is a production deploy (Vercel builds `main`), so PRs wait for Shane.
 
 ## Non-negotiables
 1. **The engine is pure and order-independent.** `src/inventory/` imports no database, clock, randomness, network, Stripe or model client (`inventory:lint`). Commands are evaluated in `(at, cmd_id)` order whatever order they arrive in; same commands, same tables, same commitment.
@@ -27,7 +29,8 @@ Read first: `prd-turnstile.md` (what), `docs/decisions.md` (authoritative; outra
 - Small commits, one concern each, naming specific files (never `git add -A`). Branch + PR; **never merge.** Note seams for non-goals but don't build them.
 - **Ask before adding dependencies.** Ask-before-add list: any CSV parser, any date library, any state-machine library, any charting library, any Stripe wrapper other than the official `stripe` package (Phase 2). Own the small things.
 - **Cloud session:** the sandbox may not download Prisma engines or Playwright browsers and cannot reach Stripe. Record what could not run in `NEXT.md`; **CI decides**, not the local run.
-- **Model is pinned to Claude Fable 5.1 (`claude-fable-5-1`)** in `.claude/settings.json` (D-3).
+- **Model is pinned to Claude Fable 5.2 (`claude-fable-5-2`)** in `.claude/settings.json` (D-3, D-89).
+- **Decisions made in chat:** when Shane decides something outside this repo, the next session records it in `docs/decisions.md` (who, when, the options) before building on it. A question already answered there is not asked again.
 - End each session by updating `NEXT.md`: what was built, decided, left open, and the gate output.
 
 ## Session 0 — reuse check
@@ -47,3 +50,9 @@ TypeScript on a clone of saas-foundation v1.6.1: Next.js 16, Prisma 7, PostgreSQ
 
 ## Definition of done (any task)
 Tests green (or recorded as CI-only with the reason), `inventory:eval` matching the reference exactly, `fixtures:check` OK, `inventory:lint` OK, no float money and no forbidden import under `src/inventory/`, decisions doc updated if a rule changed, `NEXT.md` updated, numbers (not adjectives) in the commit message when a measurement changed.
+
+## Morning pickup (after an overnight cloud run)
+1. Read the run's PR and the top section of `NEXT.md`: what was built, decided and left open, and the gate output.
+2. **Clean, green, no open questions:** review and merge it yourself (`main` deploys to production). No need to pull it down.
+3. **Needs judgment, checks failed, or it touches deploy or secrets:** pick it up locally. `git fetch`, check out the PR branch in VS Code, start Claude Code. It reads this file and `NEXT.md`, so it continues on the same branch and PR.
+4. Make the decisions in that local session, not in chat, and record each one in the decision log (`docs/decisions.md`) so tonight's run builds on it.
