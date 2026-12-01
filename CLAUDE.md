@@ -29,7 +29,7 @@ Read first: `prd-turnstile.md` (what), `docs/decisions.md` (authoritative; outra
 - Small commits, one concern each, naming specific files (never `git add -A`). Branch + PR; **never merge.** Note seams for non-goals but don't build them.
 - **Ask before adding dependencies.** Ask-before-add list: any CSV parser, any date library, any state-machine library, any charting library, any Stripe wrapper other than the official `stripe` package (Phase 2). Own the small things.
 - **Cloud session:** the sandbox may not download Prisma engines or Playwright browsers and cannot reach Stripe. Record what could not run in `NEXT.md`; **CI decides**, not the local run.
-- **Model is pinned to Claude Fable 5.1 (`claude-fable-5-1`)** in `.claude/settings.json` (D-3).
+- **Model is pinned to Claude Fable 5.2 (`claude-fable-5-2`)** in `.claude/settings.json` (D-3, D-89).
 - **Decisions made in chat:** when Shane decides something outside this repo, the next session records it in `docs/decisions.md` (who, when, the options) before building on it. A question already answered there is not asked again.
 - End each session by updating `NEXT.md`: what was built, decided, left open, and the gate output.
 
