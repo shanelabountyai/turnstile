@@ -1,5 +1,24 @@
 # NEXT
 
+## ▶ 2026-12-12 (scheduled run): project write-up, branch `docs/writeup-2026-12-11`, draft PR. **Docs only. Not merged, nothing deployed.**
+
+- **Built:** `docs/BRIEF.md`, "Turnstile in Brief". It opens with the "At a glance" block. `docs/WRITEUP.md` is the technical write-up. Both are written from `main` at `819946d`, and every claim cites a file, D-number or PR.
+- **Decided (by the run):**
+  - D-90: the file names and format. The countersign and speed-to-lead reference repos were not attached to this run and returned 403.
+  - D-91: run facts. The model-fit check could not be asked unattended. Week three is "not designed for, not verified". Which deployment production serves now is not verified.
+- **Left open (unchanged by this run):**
+  - O-8, the live Stripe round trip.
+  - Walking the live demo.
+  - The refund-retry product call (D-70, D-83, D-86).
+  - PRD-5.
+  - Whether the two earlier exec briefs (`docs/RELEASE_NOTES.md`) say anything that contradicts the new brief. This run could not open them.
+- **Gate:** the repository has no markdown lint script. `git diff --stat origin/main` touches only `docs/BRIEF.md`, `docs/WRITEUP.md`, `docs/decisions.md` and `NEXT.md`. CI was still running when this was pushed; the result is in the PR body.
+- **You:**
+  1. Read both files. Rename them to match countersign if its names differ (D-90).
+  2. Mark the PR ready and merge it. Shane merges, because this is a production repo. The change is docs only, so `vercel.json`'s `ignoreCommand` should skip the production build.
+
+---
+
 ## ▶ 2026-11-26, afternoon (scheduled independent pre-merge review of #14, #15, #16; D-87)
 
 - **Reviews posted** on all three PRs (comment only). Verdicts: **#14 merge as is**, **#15 merge after must-fixes (fixed, see next line)**, **#16 merge as is** after the stack is updated.
